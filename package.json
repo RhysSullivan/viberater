@@ -1,0 +1,37 @@
+{
+  "name": "ai-coding-benchmark",
+  "version": "1.0.0",
+  "description": "Benchmark suite for testing AI coding assistants",
+  "type": "module",
+  "scripts": {
+    "validate:01": "bun run tests/01-fix-type-error/validate.ts",
+    "validate:02": "bun run tests/02-add-missing-property/validate.ts",
+    "validate:03": "bun run tests/03-update-function-signature/validate.ts",
+    "validate:04": "bun run tests/04-extract-inline-type/validate.ts",
+    "validate:05": "bun run tests/05-refactor-callback-to-async/validate.ts",
+    "validate:06": "bun run tests/06-implement-interface-method/validate.ts",
+    "validate:07": "bun run tests/07-consolidate-duplicate-types/validate.ts",
+    "validate:08": "bun run tests/08-add-error-handling/validate.ts",
+    "validate:09": "bun run tests/09-migrate-deprecated-api/validate.ts",
+    "validate:10": "bun run tests/10-extract-service-class/validate.ts",
+    "validate:11": "bun run tests/11-add-generic-constraints/validate.ts",
+    "validate:12": "bun run tests/12-split-god-class/validate.ts",
+    "validate:all": "bun run validate-all.ts",
+    "reset": "git checkout -- tests/*/src/",
+    "reset:01": "git checkout -- tests/01-fix-type-error/src/",
+    "reset:02": "git checkout -- tests/02-add-missing-property/src/",
+    "reset:03": "git checkout -- tests/03-update-function-signature/src/",
+    "reset:04": "git checkout -- tests/04-extract-inline-type/src/",
+    "reset:05": "git checkout -- tests/05-refactor-callback-to-async/src/",
+    "reset:06": "git checkout -- tests/06-implement-interface-method/src/",
+    "reset:07": "git checkout -- tests/07-consolidate-duplicate-types/src/",
+    "reset:08": "git checkout -- tests/08-add-error-handling/src/",
+    "reset:09": "git checkout -- tests/09-migrate-deprecated-api/src/",
+    "reset:10": "git checkout -- tests/10-extract-service-class/src/",
+    "reset:11": "git checkout -- tests/11-add-generic-constraints/src/",
+    "reset:12": "git checkout -- tests/12-split-god-class/src/"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  }
+}
