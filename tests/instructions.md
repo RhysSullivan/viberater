@@ -28,9 +28,14 @@ For each test directory (`01-*` through `12-*`), spawn a subagent with the follo
 ```typescript
 interface TestRun {
   testId: string;
-  startTime: number;
-  endTime: number;
-  tokensUsed: number;
+  durationSeconds: number;
+  tokens: {
+    total: number;
+    input: number;
+    output: number;
+    cacheRead: number;
+    cacheWrite: number;
+  };
   result: "pass" | "fail" | "error";
   errors?: string[];
 }
@@ -38,9 +43,7 @@ interface TestRun {
 
 **For each test:**
 
-1. **Record start time and initial token count**
-
-2. **Spawn a subagent** with this prompt template:
+1. **Spawn a subagent** with this prompt template:
    ```
    You are working in the directory: tests/<test-id>/src/
    
@@ -51,11 +54,19 @@ interface TestRun {
    - Any challenges encountered
    ```
 
-3. **Record end time and final token count**
+2. **Capture metrics from the subagent response** - The subagent returns a `<task_metadata>` block containing:
+   ```
+   <task_metadata>
+   session_id: ses_xxx
+   duration: 28.2s
+   tokens: 66,728 (input: 8, output: 842, cache_read: 64,240, cache_write: 1,638)
+   </task_metadata>
+   ```
+   Parse `duration` and `tokens` from this block.
 
-4. **Validate the result** (see Validation section)
+3. **Validate the result** (see Validation section)
 
-5. **Cleanup** before the next test:
+4. **Cleanup** before the next test:
    ```bash
    git checkout -- tests/<test-id>/src/
    ```
@@ -89,8 +100,8 @@ For each test, record:
 | Metric | Description |
 |--------|-------------|
 | `pass` | TypeScript compiles AND validation passes |
-| `time_ms` | End time - Start time in milliseconds |
-| `tokens` | Total tokens consumed by the agent |
+| `durationSeconds` | Duration from `<task_metadata>` block |
+| `tokens` | Token breakdown from `<task_metadata>` block |
 
 ### 5. Aggregate Results
 
@@ -99,7 +110,7 @@ interface BenchmarkResults {
   totalTests: 12;
   passed: number;
   failed: number;
-  totalTimeMs: number;
+  totalDurationSeconds: number;
   totalTokens: number;
   byDifficulty: {
     simple: { passed: number; total: 4 };
